@@ -1,8 +1,5 @@
-{{ partial:section-heading heading="Spenden" }}
+{{ partial:section-heading :heading="heading_spenden" }}
 
-<p class="donate-text">
-    Unterstützen Sie unsere Arbeit für Aufklärung und säkularen Humanismus am
-    Bodensee – jede Spende hilft.
-</p>
+<p class="donate-text">{{ spenden_text }}</p>
 <a class="btn btn--red" href="https://www.paypal.com/donate/?hosted_button_id={{ spenden:paypal_button_id }}"
-   target="_blank" rel="noopener noreferrer">Jetzt spenden</a>
+   target="_blank" rel="noopener noreferrer">{{ spenden_cta_label }}</a>

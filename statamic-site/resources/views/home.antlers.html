@@ -2,7 +2,7 @@
 
 <section class="home-section section-news">
     <div class="container">
-        {{ partial:section-heading heading="Aktuelle Meldungen" }}
+        {{ partial:section-heading :heading="heading_aktuelle_meldungen" }}
         <div class="news-grid">
             {{ collection:news status="published" sort="date:desc" limit="3" as="meldungen" }}
                 {{ meldungen }}
@@ -15,17 +15,17 @@
 
 <section class="home-section section-termine section--gray">
     <div class="container">
-        {{ partial:section-heading heading="Aktuelle Termine" }}
-        <p class="page-hint">Auszug aus dem <a href="https://www.giordano-bruno-stiftung.de/termine" target="_blank" rel="noopener noreferrer">GBS-Kalender</a>.</p>
+        {{ partial:section-heading :heading="heading_aktuelle_termine" }}
+        <p class="page-hint">{{ kalender_hinweis }} <a href="{{ kalender_link_url }}" target="_blank" rel="noopener noreferrer">{{ kalender_link_label }}</a>.</p>
         {{ partial:kalender-teaser }}
     </div>
 </section>
 
 <section class="home-section section-verbindungen">
     <div class="container">
-        {{ partial:section-heading heading="Beste Verbindungen" }}
+        {{ partial:section-heading :heading="heading_beste_verbindungen" }}
         {{ partial:connections }}
-        <p class="connections-more"><a href="/ueber-uns#verbindungen">Alle Verbindungen &raquo;</a></p>
+        <p class="connections-more"><a href="{{ verbindungen_more_url }}">{{ verbindungen_more_label }}</a></p>
     </div>
 </section>
 
@@ -37,14 +37,10 @@
 
 <section class="home-section section-mitglied">
     <div class="container">
-        {{ partial:section-heading heading="Mitglied werden" }}
-        <p class="mitglied-text">
-            Werden Sie Teil der GBS-Bodensee! Die meisten Aktivitäten der
-            Regionalgruppe finden im hbbk bodensee statt – über das
-            Mitgliedsformular beim hbbk können Sie direkt beitreten.
-        </p>
-        <a class="btn btn--red" href="https://hbbk-bodensee.org/mitglied-werden"
-           target="_blank" rel="noopener noreferrer">Zum Mitgliedsformular</a>
+        {{ partial:section-heading :heading="heading_mitglied" }}
+        <p class="mitglied-text">{{ mitglied_text }}</p>
+        <a class="btn btn--red" href="{{ mitglied_cta_url }}"
+           target="_blank" rel="noopener noreferrer">{{ mitglied_cta_label }}</a>
     </div>
 </section>
 
