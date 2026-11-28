@@ -1,0 +1,76 @@
+title: Impressum
+fields:
+  -
+    handle: intro
+    field:
+      type: markdown
+      display: Intro-Text
+      instructions: 'Einleitungsabsatz über der Adresse (Verantwortlich für die Webadressen …)'
+      localizable: true
+      escape_markup: true
+  -
+    handle: label_vereinsregister
+    field:
+      type: text
+      display: 'Label Vereinsregister'
+      instructions: 'z. B. "Vereinsregister:"'
+  -
+    handle: label_erster_vorsitzender
+    field:
+      type: text
+      display: 'Label Erster Vorsitzender'
+      instructions: 'z. B. "Erster Vorsitzender:"'
+  -
+    handle: label_zweiter_vorsitzender
+    field:
+      type: text
+      display: 'Label Zweiter Vorsitzender'
+      instructions: 'z. B. "Zweiter Vorsitzender:"'
+  -
+    handle: label_dritter_vorsitzender
+    field:
+      type: text
+      display: 'Label Dritter Vorsitzender'
+      instructions: 'z. B. "Dritter Vorsitzender:"'
+  -
+    handle: heading_kontodaten
+    field:
+      type: text
+      display: 'Überschrift Kontodaten'
+  -
+    handle: heading_webadressen
+    field:
+      type: text
+      display: 'Überschrift Webadressen'
+  -
+    handle: webadressen
+    field:
+      type: markdown
+      display: Webadressen
+      instructions: 'Auflistung der Webadressen des Vereins, z. B. gbs-bodensee.de'
+      localizable: true
+      escape_markup: true
+  -
+    handle: heading_haftungsausschluss
+    field:
+      type: text
+      display: 'Überschrift Haftungsausschluss'
+  -
+    handle: haftungsausschluss
+    field:
+      type: markdown
+      display: Haftungsausschluss
+      localizable: true
+      escape_markup: true
+  -
+    handle: heading_distanzierung
+    field:
+      type: text
+      display: 'Überschrift Distanzierung'
+  -
+    handle: distanzierung
+    field:
+      type: markdown
+      display: Distanzierung
+      localizable: true
+      escape_markup: true

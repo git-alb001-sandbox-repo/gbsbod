@@ -1,44 +1,35 @@
 <div class="container page">
-    <h1>Impressum</h1>
+    <h1>{{ title }}</h1>
 
-    <p>Verantwortlich für die nachfolgend genannten Webadressen im Sinne des
-        Presserechts, des Mediendienstestaatsvertrags und des Teledienstegesetzes:</p>
-
-    {{ collection:pages id:is="af4a4c84-6083-49a8-f513-e5a6de5c475f" }}
-    <p>
-        {{ vereinsname }}<br>
-        {{ strasse }}<br>
-        {{ plz_ort }}
-    </p>
-
-    <p>Vereinsregister: {{ vereinsregister }}</p>
+    {{ intro }}
 
     <p>
-        Erster Vorsitzender: {{ erster_vorsitzender }}<br>
-        Zweiter Vorsitzender: {{ zweiter_vorsitzender }}<br>
-        Dritter Vorsitzender: {{ dritter_vorsitzender }}
+        {{ vereinsdaten:vereinsname }}<br>
+        {{ vereinsdaten:strasse }}<br>
+        {{ vereinsdaten:plz_ort }}
     </p>
 
-    <h2>Kontodaten</h2>
+    <p>{{ label_vereinsregister }} {{ vereinsdaten:vereinsregister }}</p>
+
     <p>
-        {{ kontoinhaber }}<br>
-        {{ bank }}<br>
-        {{ iban }}
+        {{ label_erster_vorsitzender }} {{ vereinsdaten:erster_vorsitzender }}<br>
+        {{ label_zweiter_vorsitzender }} {{ vereinsdaten:zweiter_vorsitzender }}<br>
+        {{ label_dritter_vorsitzender }} {{ vereinsdaten:dritter_vorsitzender }}
     </p>
-    {{ /collection:pages }}
 
-    <h2>Webadressen</h2>
-    <p>gbs-bodensee.de</p>
+    <h2>{{ heading_kontodaten }}</h2>
+    <p>
+        {{ vereinsdaten:kontoinhaber }}<br>
+        {{ vereinsdaten:bank }}<br>
+        {{ vereinsdaten:iban }}
+    </p>
 
-    <h2>Haftungsausschluss</h2>
-    <p>Für die Inhalte externer Seiten, auf welche ggf. von unseren Seiten verwiesen
-        wird, sind die jeweiligen Betreiber verantwortlich. Wir prüfen vor der
-        erstmaligen Verlinkung, ob diese Seiten allgemein rechtlichen sowie unseren
-        ethischen Maßstäben genügen. Sollten Ihnen zweifelhafte Inhalte auffallen,
-        so sind wir für einen Hinweis dankbar.</p>
+    <h2>{{ heading_webadressen }}</h2>
+    {{ webadressen }}
 
-    <h2>Distanzierung</h2>
-    <p>Die Verlinkung externer Seiten bedeutet nicht zwangsläufig eine Zustimmung zu
-        den dort vertretenen inhaltlichen Positionen. Wir distanzieren uns daher
-        hiermit prophylaktisch von allen externen Positionen.</p>
+    <h2>{{ heading_haftungsausschluss }}</h2>
+    {{ haftungsausschluss }}
+
+    <h2>{{ heading_distanzierung }}</h2>
+    {{ distanzierung }}
 </div>
