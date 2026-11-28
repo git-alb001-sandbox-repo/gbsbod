@@ -16,6 +16,6 @@
         {{ if teaser }}
             <p class="news-card-teaser">{{ if (teaser|ends_with:'.') }}{{ teaser }}{{ else }}{{ teaser }} &hellip;{{ /if }}</p>
         {{ /if }}
-        <a class="news-card-more" href="{{ url }}">Weiterlesen</a>
+        <a class="news-card-more" href="{{ url }}">{{ ui_texte:weiterlesen }}</a>
     </div>
 </article>
