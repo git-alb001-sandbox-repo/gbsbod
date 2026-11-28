@@ -65,3 +65,52 @@ Hardcode-Inhalt 1:1 ins Feld übernehmen → gerenderte Verifikation
   Page-Entries sind content/ – live CP-Änderungen zuerst ins Repo
   ziehen!), dann ein kombiniertert Code+Content-Deploy mit voller
   Cache-Runde (cache:clear + stache:clear + view:clear, env-Präfix)
+
+---
+
+## VERMERK (Vibe, 28.11.2026) – alle 4 Bündel umgesetzt, je 1 Commit + Push
+
+Commits: 9840967 (Bündel 1), 4fdc585 (Bündel 2), f1de318 (Bündel 3),
+f04262d (Bündel 4).
+
+- **Bündel 1:** Global `vereinsdaten` (Blueprint + Werte), Blueprint
+  `impressum` (4 Rechtstexte als markdown, Labels/Headings als text),
+  `impressum.antlers.html` liest Vereinsdaten aus dem Global (statt
+  collection:pages-id auf Kontakt), `kontakt` ohne Vereinsdaten-Felder,
+  neues Feld `email_intro`. **Andreas editiert Vereinsdaten ab sofort im
+  Global `vereinsdaten`, nicht mehr auf der Kontakt-Seite!**
+- **Bündel 2:** Blueprint `home` mit allen Startseiten-Texten
+  (6 Headings, Kalender-Hinweis+Link, Alle-Verbindungen-Link,
+  Newsletter-Block inkl. mailto/Betreff/Body/CTA, Mitglied-Block,
+  Spenden-Block; PayPal-ID bleibt im Global `spenden`).
+  mailto-href byte-identisch dank `rawurlencode`.
+- **Bündel 3:** Global `header_footer` (Logo-Asset, Copyright,
+  Treff-CTA Label+URL) → header/footer-Partials.
+- **Bündel 4:** Global `ui_texte` (Weiterlesen, Mehr erfahren, Suchen,
+  Such-Platzhalter, Keine-Treffer/Trefferanzahl, Pagination, Zurück zu
+  den Meldungen, Leer-Hinweis /aktuelles) → news-card, hero-slider,
+  header, news, news-index, search. News-Entries/-Blueprint und
+  Kalender-API unberührt.
+
+### Verifikation (lokal, `php artisan serve`, PHP_CLI_SERVER_WORKERS=8)
+- Vorher-Snapshot: alle 11 Bereiche als HTML + Screenshots (1920/375)
+  nach `docs/ticket-030-vorher/`.
+- Nach JEDEM Bündel: gerenderte HTML aller 11 Bereiche normalisiert
+  (Entities dekodiert, Whitespace kollabiert) mit Vorher verglichen →
+  **11/11 identisch**. Screenshots nach `docs/ticket-030-nachher/`;
+  byte-identische PNGs (einzige Ausnahme: /aktuelles-Lazy-Images –
+  Timing-Artefakt, auch ohne Code-Änderung nicht reproduzierbar).
+- CP-Nachweis je Bündel (Feld-Änderung → Render → Screenshot →
+  zurückgesetzt): `docs/ticket-030-nachher/png/cp-nachweis-buendel1..4-*.png`
+  (B1: vereinsregister im Global → /impressum; B2: heading_mitglied → /;
+  B3: treff_label → Header; B4: weiterlesen → /aktuelles).
+- Hinweis: VM-Snapshot (Ebene 1) konnte die CLI nicht setzen (kein
+  Hypervisor-Zugriff); Git-Commits je Bündel sind die Rückversicherung.
+- Markdown-Felder in Statamic rendern weiche Zeilenumbrüche als `<br />`
+  – die Impressum-Texte sind daher einzeilig in den Feldern gespeichert,
+  damit das Rendering pixelidentisch bleibt.
+
+### Offenes für Andreas
+- Manuelle Abnahme im CP: je Bündel eine eigene Änderung im CP machen
+  und im Live-Preview prüfen (Zweck des Tickets).
+- Status doing→done wird manuell von Andreas gesetzt.
