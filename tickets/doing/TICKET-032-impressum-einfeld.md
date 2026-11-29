@@ -34,3 +34,11 @@ laufen bereits über das content-Feld.
 - CP: gesamter Inhalt über EIN Feld editierbar (Andreas-Test
   im CP mit Live-Preview, dann zurücksetzen)
 - Vibe-Gegencheck
+
+## VERMERK (Umsetzung)
+
+- Vorher-Snapshot: `docs/ticket-032-vorher/` (HTML + PNG 1920/375), Server lokal via `php artisan serve`.
+- Umbau: Blueprint `impressum` auf title + content (markdown, exakt wie page/Datenschutz) reduziert; `impressum.md` in EIN content-Feld gefaltet (Werte aus `vereinsdaten.yaml` übernommen, Struktur inkl. ## Kontodaten/Webadressen/Haftungsausschluss/Distanzierung); `impressum.antlers.html` auf `h1 {{ title }}` + `{{ content }}` reduziert; Global `vereinsdaten` (Set-YAML, default, Blueprint) entfernt – keine Referenz mehr vorhanden.
+- Nachher-Snapshot: `docs/ticket-032-nachher/`. Normalisiertes HTML (Entities dekodiert, Whitespace kollabiert, `<br>`/`<br />` angeglichen) **identisch** zum Vorher; einzige Abweichung im Roh-Markup: `<br>` (altes Template) vs `<br />` (Markdown-Weichumbruch) – gleichwertig. PNGs 1920 + 375 **byte-identisch**.
+- Commits: Vorher-Snapshot, Umbau, Nachher-Snapshot – alle gepusht.
+- Offen für Andreas: manuelle Abnahme im CP (gesamter Inhalt über EIN Feld mit Live-Preview editierbar, dann zurücksetzen); Status doing→done manuell.
