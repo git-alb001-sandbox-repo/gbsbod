@@ -1,23 +1,9 @@
 <div class="container page ueber-uns-page">
-    <h1>Über uns</h1>
+    <h1>{{ title }}</h1>
 
-    <section class="ueber-uns-section">
-        {{ section_die_gbs | markdown }}
-    </section>
-
-    <section class="ueber-uns-section">
-        {{ partial:section-heading heading="Hochschulgruppe" }}
-        {{ section_hochschulgruppe | markdown }}
-    </section>
-
-    <section class="ueber-uns-section">
-        {{ partial:section-heading heading="Netzwerk" }}
-        {{ section_netzwerk | markdown }}
-    </section>
+    {{ content }}
 
     <section class="ueber-uns-section" id="verbindungen">
-        {{ partial:section-heading heading="Verbindungen" }}
-        {{ section_verbindungen | markdown }}
         {{ partial:connections }}
     </section>
 </div>

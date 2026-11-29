@@ -1020,6 +1020,13 @@ img {
     margin-bottom: 0;
 }
 
+/* TICKET-033: h2 aus dem content-Markdown übernimmt das bisherige
+   .section-heading-Styling (Farbe/Abstand) und den Section-Abstand 56px */
+.ueber-uns-page h2 {
+    color: var(--color-primary);
+    margin: 56px 0 28px;
+}
+
 /* Termine-Seite: Abschnitts-Blöcke „Nächstes Treffen“ / „Termine“ */
 .page-block {
     margin-bottom: 56px;
