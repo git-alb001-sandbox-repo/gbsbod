@@ -40,3 +40,12 @@ gesamte Seite, keine strukturierten Reste). Vorbild: datenschutz.
 - CP: die GESAMTE Seite über EIN Feld editierbar
   (Andreas-Test im CP mit Live-Preview, dann zurücksetzen)
 - Vibe-Gegencheck
+
+## VERMERK (Umsetzung)
+
+- Vorher-Snapshot: `docs/ticket-034-vorher/` (HTML + PNG 1920/375, lokal `php artisan serve`).
+- Umbau: Blueprint `kontakt` auf title + content reduziert (email_intro, email und Replicator ansprechpartner entfallen; das Feld `email` wurde nirgends gerendert); `kontakt.md` gesamter Inhalt in EIN content-Feld (Intro, E-Mail-Intro-Satz, 5 Ansprechpartner als Markdown-Liste `**Rolle:** [Name](mailto:…)`, Reihenfolge beibehalten); Template auf `h1 {{ title }}` + `{{ content }}` reduziert.
+- Optik: CSS scoped auf `.kontakt-page` repliziert das bisherige ul.kontakt-liste/span.kontakt-rolle (Trennlinien, Padding inkl. nth-child-Sonderfällen, min-width 297px, Rolle nicht fett/grau wie zuvor). Build lokal via `npm run build` (public/build gitignored).
+- Verifikation: `docs/ticket-034-nachher/` – PNGs 1920 + 375 **byte-identisch** zum Vorher; HTML unterscheidet sich nur strukturell (ul/li/strong statt ul.kontakt-liste/span.kontakt-rolle) – gleichwertig.
+- Commits: Vorher-Snapshot, Umbau, Nachher-Snapshot – alle gepusht.
+- Offen für Andreas: manuelle Abnahme im CP (gesamte Seite über EIN Feld mit Live-Preview, dann zurücksetzen); Status doing→done manuell.
