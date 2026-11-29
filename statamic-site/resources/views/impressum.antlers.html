@@ -1,35 +1,5 @@
 <div class="container page">
     <h1>{{ title }}</h1>
 
-    {{ intro }}
-
-    <p>
-        {{ vereinsdaten:vereinsname }}<br>
-        {{ vereinsdaten:strasse }}<br>
-        {{ vereinsdaten:plz_ort }}
-    </p>
-
-    <p>{{ label_vereinsregister }} {{ vereinsdaten:vereinsregister }}</p>
-
-    <p>
-        {{ label_erster_vorsitzender }} {{ vereinsdaten:erster_vorsitzender }}<br>
-        {{ label_zweiter_vorsitzender }} {{ vereinsdaten:zweiter_vorsitzender }}<br>
-        {{ label_dritter_vorsitzender }} {{ vereinsdaten:dritter_vorsitzender }}
-    </p>
-
-    <h2>{{ heading_kontodaten }}</h2>
-    <p>
-        {{ vereinsdaten:kontoinhaber }}<br>
-        {{ vereinsdaten:bank }}<br>
-        {{ vereinsdaten:iban }}
-    </p>
-
-    <h2>{{ heading_webadressen }}</h2>
-    {{ webadressen }}
-
-    <h2>{{ heading_haftungsausschluss }}</h2>
-    {{ haftungsausschluss }}
-
-    <h2>{{ heading_distanzierung }}</h2>
-    {{ distanzierung }}
+    {{ content }}
 </div>
