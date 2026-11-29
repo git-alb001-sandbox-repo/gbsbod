@@ -44,3 +44,12 @@ Vorbild: datenschutz (title + content).
 - CP: alle Texte über EIN Feld editierbar (Andreas-Test im CP
   mit Live-Preview, dann zurücksetzen)
 - Vibe-Gegencheck
+
+## VERMERK (Umsetzung)
+
+- Vorher-Snapshot: `docs/ticket-033-vorher/` (HTML + PNG 1920/375, lokal `php artisan serve`).
+- Umbau: Blueprint `ueber-uns` auf title + content reduziert; `ueber-uns.md` alle Section-Texte wortlaut 1:1 in EIN content-Feld (Intro ohne Heading, ## Hochschulgruppe, ## Netzwerk, ## Verbindungen); Template auf `h1 {{ title }}` + `{{ content }}` + Verbindungs-Grid reduziert; Anker `id="verbindungen"` an der Grid-Section erhalten; Collection `verbindungen` unberührt.
+- Damit die Seite visuell identisch bleibt: scoped CSS `.ueber-uns-page h2` übernimmt das bisherige `.section-heading`-Styling (Farbe `var(--color-primary)`, Margin 56px/28px) – ohne Section-Wrapper/h2-Klasse wäre h2 sonst in anderer Farbe/Abstand gerendert. Build lokal via `npm run build` (public/build gitignored).
+- Verifikation: `docs/ticket-033-nachher/` – HTML-Textinhalte 1:1 identisch (nur section-Wrapper und h2-Klasse entfallen, gleichwertig); PNGs 1920 + 375 **byte-identisch** zum Vorher. Anchor-Test: /ueber-uns#verbindungen scrollt auf den Grid-Bereich (Screenshot mit/ohne Fragment verschieden, id vorhanden). Home-Link `verbindungen_more_url: /ueber-uns#verbindungen` unverändert gültig.
+- Commits: Vorher-Snapshot, Umbau, Nachher-Snapshot – alle gepusht.
+- Offen für Andreas: manuelle Abnahme im CP (alle Texte über EIN Feld mit Live-Preview, dann zurücksetzen); Status doing→done manuell.
