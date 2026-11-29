@@ -4,48 +4,6 @@ fields:
     handle: content
     field:
       type: markdown
-      display: Intro-Text
-      instructions: 'Text unter der H1 auf der Kontaktseite (z. B. einleitender Satz vor der Ansprechpartner-Liste)'
+      display: Content
       localizable: true
       escape_markup: true
-  -
-    handle: email_intro
-    field:
-      type: text
-      display: 'Intro über der Ansprechpartner-Liste'
-      instructions: 'Satz über der E-Mail-Liste auf der Kontaktseite'
-  -
-    handle: email
-    field:
-      type: text
-      display: 'Allgemeine E-Mail'
-      instructions: 'Zentrale E-Mail-Adresse des Vereins, z. B. info@gbs-bodensee.de'
-      input_type: email
-  -
-    handle: ansprechpartner
-    field:
-      type: replicator
-      display: Ansprechpartner
-      instructions: 'Liste der Ansprechpartner:innen auf der Kontaktseite'
-      add_row: 'Ansprechpartner:in hinzufügen'
-      sets:
-        ansprechpartner:
-          display: Ansprechpartner:in
-          fields:
-            -
-              handle: rolle
-              field:
-                type: text
-                display: Rolle
-                instructions: 'z. B. "1. Vorsitzender", "Hochschulgruppe"'
-            -
-              handle: name
-              field:
-                type: text
-                display: Name
-            -
-              handle: email
-              field:
-                type: text
-                display: E-Mail
-                input_type: email
