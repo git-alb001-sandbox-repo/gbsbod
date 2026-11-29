@@ -4,7 +4,7 @@ blueprint: impressum
 title: Impressum
 template: impressum
 content: |-
-  Verantwortlich für die nachfolgend genannten Webadressen im Sinne des Presserechts, des Mediendienstestaatsvertrags und des Teledenstegesetzes:
+  Verantwortlich für die nachfolgend genannten Webadressen im Sinne des Presserechts, des Mediendienstestaatsvertrags und des Teledienstegesetzes:
 
   GBS-Bodensee e. V.
   Rheingutstr. 7
